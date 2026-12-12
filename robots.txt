@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ameryr2026.github.io/First-Project/sitemap.xml
