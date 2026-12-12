@@ -4,7 +4,7 @@ How to change, extend and publish everything on this site without outside help. 
 self-contained: jump to the task you need.
 
 - [1. The basics: how editing and publishing work](#1-the-basics)
-- [2. The homepage](#2-the-homepage)
+- [2. The two homepages](#2-the-two-homepages)
 - [3. Writing an Arabic math page](#3-writing-an-arabic-math-page)
 - [4. Arabic math notation](#4-arabic-math-notation)
 - [5. Terminology (اقتران / دالة / تابع)](#5-terminology)
@@ -45,14 +45,28 @@ it (search the repo for `arabic-math.js?v=`), otherwise visitors may keep the ol
 
 ---
 
-## 2. The homepage
+## 2. The two homepages
 
-`index.html`. Lines marked `EDIT:` are placeholders for your own information (photo, email, papers,
-talks, courses). To add a photo: put `photo.jpg` in the repository's top folder and follow the comment
-next to the placeholder.
+The site is two websites that link to each other:
 
-To list a new page, copy an existing `<li>…</li>` in the right list (English notes or Arabic notes) and
-change the link and title.
+- **English:** `index.html` (address: `…/First-Project/`). Research, teaching, CV, and the English notes.
+- **Arabic:** `ar/index.html` (address: `…/First-Project/ar/`). The Arabic lessons, the writing tools,
+  and a working copy of the LaTeX → Arabic converter. Links from this page start with `../`, because
+  the page is one folder down (`../notes/riemann-ar.html`, `../cv/cv.pdf`).
+
+Lines marked `EDIT:` are placeholders for your own information (photo, email, papers, talks, courses).
+To add a photo: put `photo.jpg` in the repository's top folder and follow the comment next to the
+placeholder (there is one on each homepage).
+
+To list a new page, copy an existing `<li>…</li>` in the right list and change the link and title:
+English pages in the "Notes and projects" list of `index.html`, Arabic pages in the "الدروس" list of
+`ar/index.html`. The Arabic pages' "الصفحة الرئيسية" links go to `../ar/index.html`, the English
+pages' "Main page" links to `../index.html`.
+
+The converter on the Arabic homepage is a short version of `notes/converter.html`. Both call the same
+function in `notes/arabic-math.js` (`ArabicMath.fromEnglish`), so a change to the conversion is made
+once, there. They also share what the reader typed and any letters they changed (saved in the browser),
+so the link to the full converter opens with the same equation.
 
 ---
 
@@ -71,7 +85,7 @@ change the link and title.
    ```
 
 4. Write technical terms as keys, not words: `{{function}}`, not اقتران (section 5).
-5. Add the page to the homepage list (section 2).
+5. Add the page to the "الدروس" list on the Arabic homepage, `ar/index.html` (section 2).
 
 The comment block at the top of the template lists every command with examples; it is the quickest
 reference while writing.

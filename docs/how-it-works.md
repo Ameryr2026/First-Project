@@ -20,6 +20,11 @@ generated on a server and there is no framework to update, so the site keeps wor
 maintenance, and anyone can read or copy any page. The `.nojekyll` file tells GitHub Pages to serve the
 files exactly as they are.
 
+**Two sites, one repository.** The English site (`index.html`) and the Arabic site (`ar/index.html`)
+are separate homepages, each in its own language and direction, linked to each other in the menu and
+the footer. They share everything behind them (the notes, the scripts, the CV), so nothing is kept in
+two copies, and one GitHub Pages address serves both.
+
 **Shared code, thin pages.** Each feature lives in one script that pages load: `arabic-math.js` (Arabic
 math), `terms.js` (terminology), `ggb-riemann.js` and `ggb-volume.js` (interactive GeoGebra pieces), `pde/wiki.js` (the
 PDE wiki's links). A page is mostly content plus a few `<div>` tags and settings. Fixing a script fixes

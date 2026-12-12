@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر رواشدة · الرياضيات باللغة العربية</title>
+<meta name="description" content="عامر رواشدة: دروس في الرياضيات باللغة العربية وبرموز عربية، ومحوّل للمعادلات من LaTeX إلى الرياضيات العربية.">
+<!-- This is the Arabic site. The English site is ../index.html; each links to the other.
+     The Arabic pages themselves are in ../notes/ (shared with the rest of the site). -->
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Math&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // The converter below uses the reader's own letters if they changed them on the full converter
+  // page (../notes/converter.html). In the Latin view, those letters are turned back into Latin ones.
+  (function () {
+    var text = '';
+    try { text = localStorage.getItem('converter-map-v2') || ''; } catch (e) {}
+    var back = {};
+    text.split(/\s+/).forEach(function (p) {
+      var kv = p.split('=');
+      if (kv.length === 2 && kv[0] && kv[1]) {
+        if (kv[1] === 'هـ') { back['ه'] = kv[0]; back['ـ'] = ''; } else back[kv[1]] = kv[0];
+      }
+    });
+    window.ArabicMathLatin = back;
+  })();
+</script>
+<script src="../notes/arabic-math.js?v=18"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #1f2328;
+    --muted: #5b6470;
+    --accent: #3f5a1c;
+    --rule: #e3e0d8;
+    --card: #ffffff;
+    --band: #eef0e4;
+    --box: #f2f0ea;
+    --field: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171b;
+      --text: #e6e6e3;
+      --muted: #a0a7b0;
+      --accent: #b5d68a;
+      --rule: #2a2f36;
+      --card: #1b1f24;
+      --band: #252b1c;
+      --box: #1c2026;
+      --field: #101317;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Naskh Arabic", "Amiri", serif;
+    font-size: 19px;
+    line-height: 1.85;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: currentColor; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    font-size: 15px;
+  }
+  nav .inner {
+    max-width: 1100px; margin: 0 auto; padding: 10px 20px;
+    display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center;
+  }
+  nav .name { font-weight: 700; color: var(--text); margin-inline-end: auto; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--accent); }
+  nav a.lang { font-family: Inter, system-ui, sans-serif; font-size: 14px; }
+  main { max-width: 820px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ---- about me ---- */
+  header.hero {
+    display: grid; grid-template-columns: 170px 1fr; gap: 32px;
+    align-items: center; padding: 48px 0 36px;
+  }
+  .photo {
+    width: 170px; height: 170px; border-radius: 50%;
+    background: var(--rule) center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Inter, sans-serif; font-size: 13px; color: var(--muted);
+  }
+  h1 { font-size: 38px; margin: 0 0 4px; font-weight: 700; }
+  .role { color: var(--muted); margin: 0 0 14px; }
+  .links { font-size: 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  section { padding: 28px 0; border-top: 1px solid var(--rule); }
+  h2 { font-size: 21px; font-weight: 700; color: var(--accent); margin: 0 0 12px; }
+  p { margin: 0 0 14px; }
+  .intro { color: var(--muted); }
+  ul.items { list-style: none; padding: 0; margin: 0; }
+  ul.items li { padding: 9px 0; border-bottom: 1px dashed var(--rule); }
+  ul.items li:last-child { border-bottom: none; }
+  .meta { display: block; color: var(--muted); font-size: 16px; line-height: 1.7; }
+
+  /* ---- the converter ---- */
+  .tool {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 4px 18px 16px;
+  }
+  .tool label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .tool textarea {
+    width: 100%; font-size: 16px; color: var(--text); background: var(--field);
+    border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; resize: vertical;
+  }
+  .tool textarea.en {
+    direction: ltr; text-align: left; min-height: 84px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  .tool textarea.ar { direction: rtl; min-height: 64px; font-family: "Noto Naskh Arabic", serif; font-size: 17px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+  .tool button {
+    font: inherit; font-size: 15px; color: var(--text); background: var(--box);
+    border: 1px solid var(--rule); border-radius: 6px; padding: 2px 14px; cursor: pointer;
+  }
+  .tool button:hover { border-color: var(--accent); }
+  .examples button { font-size: 13px; direction: ltr; font-family: ui-monospace, Menlo, monospace; }
+  .note, .status { color: var(--muted); font-size: 15px; }
+  .previews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .previews > div { min-height: 76px; padding: 8px 14px; border-radius: 8px; overflow-x: auto; }
+  .previews .tag { display: block; font-size: 13px; color: var(--muted); }
+  #enPreview { border: 1px dashed var(--rule); text-align: left; }
+  #enPreview .tag { font-family: Inter, system-ui, sans-serif; }
+  #arPreview { border: 1px solid var(--rule); background: var(--box); }
+  .more { margin: 14px 0 0; font-size: 16px; }
+
+  footer { font-size: 14px; color: var(--muted); padding-top: 28px; border-top: 1px solid var(--rule); }
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    header.hero { grid-template-columns: 1fr; padding-top: 32px; gap: 20px; }
+    .photo { width: 120px; height: 120px; }
+    h1 { font-size: 32px; }
+    .previews { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="name">عامر رواشدة</span>
+    <a href="#about">نبذة</a>
+    <a href="#converter">محوّل المعادلات</a>
+    <a href="#lessons">الدروس</a>
+    <a href="#tools">أدوات الكتابة</a>
+    <a href="#contact">تواصل</a>
+    <a class="lang" href="../index.html" lang="en" hreflang="en">English</a>
+    <!-- arabic-math.js adds the switch between Arabic and Latin symbols here. -->
+  </div>
+</nav>
+
+<main>
+
+  <!-- ================= نبذة ================= -->
+  <header class="hero">
+    <!-- EDIT: put your photo in the repo's top folder as photo.jpg, then replace this div with:
+         <div class="photo" style="background-image:url('../photo.jpg')"></div> -->
+    <div class="photo">photo.jpg</div>
+    <div>
+      <h1>عامر رواشدة</h1>
+      <p class="role">طالب دكتوراه في الرياضيات<br>جامعة واين ستيت، ديترويت، ميشيغان</p>
+      <div class="links">
+        <a href="mailto:amerry2015@gmail.com">البريد الإلكتروني</a>
+        <a href="../cv/cv.pdf">السيرة الذاتية (بالإنجليزية)</a>
+        <a href="https://orcid.org/0009-0006-2937-2934">ORCID</a>
+        <a href="../index.html" lang="en">English site</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>نبذة</h2>
+    <p>أحببت الرياضيات منذ السنين الأولى في سنواتي الدراسية و تنامى حبي لها مع التقدم في العمر.
+      اكثر ما يعجبني في الرياضيات هو المنطق و التجرد و حل المسائل. في خلال المدة من ٢٠٠٦ الى ٢٠١٥ حصلت على درجة البكالوريوس و الماجستير من جامعة اليرموك.
+      عملت بعد حصولي على البكالوريوس سنة ٢٠١٠ في المدارس الحكومية في بعض القرى المجاورة لمكان سكني.
+      حرصت في تدريسي على التركيز على الفهم و طريقة استنباط القوانين و العلاقات.
+    </p>
+  </section>
+
+  <!-- ================= محوّل المعادلات =================
+       A short version of ../notes/converter.html. The conversion itself is ArabicMath.fromEnglish in
+       ../notes/arabic-math.js, the same code the full converter uses, so a fix there fixes both. -->
+  <section id="converter">
+    <h2>محوّل المعادلات من LaTeX إلى الرياضيات العربية</h2>
+    <p>الصق معادلة LaTeX بالإنجليزية، فتظهر بالأوامر والحروف العربية.</p>
+    <div class="tool">
+      <label for="en">المعادلة بالإنجليزية (LaTeX)</label>
+      <textarea id="en" class="en" spellcheck="false">\lim_{x\to 3}\frac{x^2-9}{x-3} = 6</textarea>
+      <div class="row examples">
+        <span class="note">أمثلة:</span>
+        <button type="button">\int_0^1 x^2\,dx = \frac{1}{3}</button>
+        <button type="button">\frac{dy}{dx} = \sin x + \cos^2 x</button>
+        <button type="button">\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}</button>
+        <button type="button">f : \mathbb{R} \to \mathbb{R}</button>
+      </div>
+
+      <div class="previews">
+        <div id="enPreview" dir="ltr" data-math-plain aria-live="polite"><span class="tag">English</span><div class="eq"></div></div>
+        <div id="arPreview" aria-live="polite"><span class="tag">بالعربية</span><div class="eq"></div></div>
+      </div>
+
+      <label for="ar">النتيجة بالأوامر العربية</label>
+      <textarea id="ar" class="ar" spellcheck="false" readonly></textarea>
+      <div class="row">
+        <button type="button" id="copy">نسخ النتيجة</button>
+        <span class="status" id="status"></span>
+      </div>
+    </div>
+    <p class="more">في <a href="../notes/converter.html">صفحة المحوّل الكاملة</a> يمكنك أيضًا تغيير الحروف،
+      وحفظ المعادلة صورةً (PNG أو SVG)، وفتحها في المحرر.</p>
+  </section>
+
+  <!-- ================= الدروس ================= -->
+  <section id="lessons">
+    <h2>الدروس</h2>
+    <!-- EDIT: write a sentence or two in your own words about what these notes are and who they're for. -->
+    <p class="intro">الرياضيات باللغة العربية</p>
+    <ul class="items">
+      <!-- Copy ../notes/ar-template.html for each new lesson, then add a line here. -->
+      <li>
+        <a href="../notes/riemann-ar.html"><strong>مجموع ريمان</strong></a>
+        <span class="meta">مقدمة تفاعلية: المستطيلات، والمجموعان العلوي والسفلي، والتكامل المحدد.</span>
+      </li>
+      <li>
+        <a href="../notes/volume-ar.html"><strong>حجم المجسّمات الدورانية</strong></a>
+        <span class="meta">دوّر منطقة حول المحور في ثلاثة أبعاد، وراقب الأقراص تقترب من الحجم.</span>
+      </li>
+      <!-- Hidden for now (the Arabic site is for the fundamentals). The page is still in
+           notes/ericksen-ar.html; to show it again, remove the comment marks around this item.
+      <li>
+        <a href="../notes/ericksen-ar.html"><strong>جريان البلورات السائلة النيماتية ذات درجة التوجه المتغيرة</strong></a>
+      </li>
+      -->
+    </ul>
+  </section>
+
+  <!-- ================= أدوات الكتابة ================= -->
+  <section id="tools">
+    <h2>أدوات الكتابة</h2>
+    <ul class="items">
+      <li>
+        <a href="../notes/editor.html"><strong>محرر الرياضيات العربية</strong></a>
+        <span class="meta">اكتب الرياضيات بأوامر عربية تشبه LaTeX وشاهد النتيجة مباشرة.</span>
+      </li>
+      <li>
+        <a href="../notes/converter.html"><strong>محوّل المعادلات من الإنجليزية إلى العربية</strong></a>
+      </li>
+      <li>
+        <a href="../notes/commands.html"><strong>الأوامر العربية ومقابلها في LaTeX</strong></a>
+      </li>
+      <li>
+        <a href="../notes/terms.html"><strong>مسرد المصطلحات</strong></a>
+        <span class="meta">المصطلحات المستعملة في الموقع، وكيف تُكيَّف لمصطلحات كل بلد.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= تواصل ================= -->
+  <section id="contact">
+    <h2>تواصل</h2>
+    <p>
+      قسم الرياضيات، جامعة واين ستيت<br>
+      ديترويت، ميشيغان<br>
+      <a href="mailto:amerry2015@gmail.com">amerry2015@gmail.com</a>
+    </p>
+    <p>الأبحاث والتدريس والسيرة الذاتية في <a href="../index.html">الموقع الإنجليزي</a>.</p>
+  </section>
+
+  <footer>آخر تحديث: كانون الأول ٢٠٢٦ · <a href="../index.html" lang="en">English</a> ·
+    <a href="https://github.com/Ameryr2026/First-Project">الشيفرة المصدرية والأدلة</a></footer>
+</main>
+
+<script>
+(function () {
+  // The standard letters come from arabic-math.js; a reader's own letters (saved by the full
+  // converter page) are used instead when there are any.
+  var DEFAULT_MAP = Object.keys(ArabicMath.letters).map(function (l) { return l + '=' + ArabicMath.letters[l]; }).join(' ');
+  function readMap() {
+    var text = DEFAULT_MAP, m = {};
+    try { text = localStorage.getItem('converter-map-v2') || DEFAULT_MAP; } catch (e) {}
+    text.split(/\s+/).forEach(function (p) {
+      var kv = p.split('=');
+      if (kv.length === 2 && /^[A-Za-z]$/.test(kv[0]) && kv[1]) m[kv[0]] = kv[1];
+    });
+    return m;
+  }
+
+  var enBox = document.getElementById('en'), arBox = document.getElementById('ar'),
+      enEq = document.querySelector('#enPreview .eq'), arEq = document.querySelector('#arPreview .eq'),
+      status = document.getElementById('status');
+
+  function update() {
+    // The input is shared with the full converter page, so "صفحة المحوّل الكاملة" opens with it.
+    try { localStorage.setItem('converter-input', enBox.value); } catch (e) {}
+    var result = ArabicMath.fromEnglish(enBox.value, readMap());
+    arBox.value = result;
+    if (!document.documentElement.getAttribute('data-math-ready')) return;
+    MathJax.typesetClear([enEq, arEq]);
+    enEq.textContent = enBox.value.trim() ? '$$' + enBox.value + '$$' : '';
+    arEq.textContent = result.trim() ? '$$' + result + '$$' : '';
+    MathJax.typesetPromise([enEq]).then(function () {
+      return ArabicMath.typeset(arEq);
+    }).then(function () {
+      var errEn = enEq.querySelector('[data-mjx-error]'), err = arEq.querySelector('[data-mjx-error]');
+      status.textContent = errEn ? 'خطأ في المعادلة الإنجليزية: ' + errEn.getAttribute('data-mjx-error')
+                         : err ? 'خطأ: ' + err.getAttribute('data-mjx-error') : '';
+    });
+  }
+  var timer = null;
+  function later() { clearTimeout(timer); timer = setTimeout(update, 300); }
+
+  try { var saved = localStorage.getItem('converter-input'); if (saved) enBox.value = saved; } catch (e) {}
+  enBox.addEventListener('input', later);
+  document.querySelectorAll('.examples button').forEach(function (b) {
+    b.addEventListener('click', function () { enBox.value = b.textContent; update(); });
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(arBox.value).then(function () {
+      status.textContent = 'تم النسخ'; setTimeout(function () { status.textContent = ''; }, 1500);
+    });
+  });
+
+  arBox.value = ArabicMath.fromEnglish(enBox.value, readMap());   // the code shows at once
+  (function waitReady() {
+    if (document.documentElement.getAttribute('data-math-ready')) update();
+    else setTimeout(waitReady, 100);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,10 +1,13 @@
 # Amer Rawashdeh: website and open math notes
 
-Website: **https://ameryr2026.github.io/First-Project/**
+Website: **https://ameryr2026.github.io/First-Project/** (English) and
+**https://ameryr2026.github.io/First-Project/ar/** (Arabic, العربية)
 
-This repository is the whole website. It has three parts:
+This repository holds two websites that link to each other: the English site (`index.html`) and the
+Arabic site (`ar/index.html`), which has the LaTeX → Arabic converter on its homepage. Their content
+has three parts:
 
-1. **Arabic mathematics** (`notes/`): math pages written fully in Arabic, with a switch between
+1. **Arabic mathematics** (`notes/`, listed on the Arabic site): math pages written fully in Arabic, with a switch between
    Arabic symbols (equations right to left, س، ص، جا، نهــا, mirrored ∫ ∑) and the Latin symbols used in
    schools today. Includes an online editor that writes Arabic math with LaTeX-style commands
    (`\كسر{س}{٢}`), a converter from English LaTeX to Arabic, an interactive Riemann sum, and a
@@ -28,7 +31,8 @@ This repository is the whole website. It has three parts:
 ## Folders
 
 ```
-index.html              the homepage
+index.html              the English homepage
+ar/index.html           the Arabic homepage (with the converter on it)
 notes/                  Arabic pages and the shared Arabic-math system
   arabic-math.js          Arabic math on top of MathJax (letters, commands, mirroring, the switch)
   terms.js                the terminology dictionary ({{function}} → اقتران / دالة …)
